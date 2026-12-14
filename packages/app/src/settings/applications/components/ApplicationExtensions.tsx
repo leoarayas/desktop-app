@@ -14,37 +14,30 @@ export interface Props {
   onExtensionToggle: (manifestURL: string, added: boolean) => any
 }
 
-export default class ApplicationExtensions extends React.PureComponent<Props, {}> {
-  render() {
-    const {
-      extensions,
-      onExtensionToggle,
-    } = this.props;
+export default function ApplicationExtensions({ extensions, onExtensionToggle }: Props) {
+  if (extensions.length === 0) return null;
 
-    if (extensions.length === 0) return null;
+  const createToggleExtensionAction = (extension: Extension): ListItemActionSwitcher => ({
+    id: extension.name,
+    type: ListActionType.SWITCHER,
+    checked: extension.added,
+    handleAction: () =>
+      onExtensionToggle(extension.manifestURL, !extension.added),
+  });
 
-    const createToggleExtensionAction = (extension: Extension): ListItemActionSwitcher => ({
-      id: extension.name,
-      type: ListActionType.SWITCHER,
-      checked: extension.added,
-      handleAction: () =>
-        onExtensionToggle(extension.manifestURL, !extension.added),
-    });
+  const items: Immutable.Collection.Indexed<ListItemType> = Immutable.Seq(extensions)
+    .map((extension: Extension) => ({
+      id: extension.id,
+      name: extension.name,
+      imageURL: extension.iconUrl,
+      rightActions: [createToggleExtensionAction(extension)],
+    }));
 
-    const items: Immutable.Collection.Indexed<ListItemType> = Immutable.Seq(extensions)
-      .map((extension: Extension) => ({
-        id: extension.id,
-        name: extension.name,
-        imageURL: extension.iconUrl,
-        rightActions: [createToggleExtensionAction(extension)],
-      }));
-
-    return (
-      <List
-        iconSize={25}
-        title="extensions"
-        items={items}
-      />
-    );
-  }
+  return (
+    <List
+      iconSize={25}
+      title="extensions"
+      items={items}
+    />
+  );
 }

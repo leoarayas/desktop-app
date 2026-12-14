@@ -6,22 +6,20 @@ export interface Props {
   duration: string,
 }
 
-class NotificationCenterSnoozePanelItem extends React.PureComponent<Props, {}> {
-  render() {
-    return (
-      <li style={{
-        color: theme.colors.gray.middle,
-        fontSize: 12,
-        transition: 'all 250ms ease-in-out',
-        cursor: 'pointer',
-        margin: '4px 0',
-      }}>
-        <a onClick={this.props.handleClick}>
-          {this.props.duration}
-        </a>
-      </li>
-    );
-  }
+function NotificationCenterSnoozePanelItem({ handleClick, duration }: Props) {
+  return (
+    <li style={{
+      color: theme.colors.gray.middle,
+      fontSize: 12,
+      transition: 'all 250ms ease-in-out',
+      cursor: 'pointer',
+      margin: '4px 0',
+    }}>
+      <a onClick={handleClick}>
+        {duration}
+      </a>
+    </li>
+  );
 }
 
 export default NotificationCenterSnoozePanelItem;

@@ -8,22 +8,18 @@ interface Props {
   syncWithOS?: boolean,
 }
 
-export default class FocusModeDockIcon extends React.PureComponent<Props, {}> {
-  render() {
-    const { onClick, isSnoozed, syncWithOS } = this.props;
+export default function FocusModeDockIcon({ onClick, isSnoozed, syncWithOS }: Props) {
+  const tooltipContent =
+    syncWithOS ? `${osName} is in Do Not Disturb mode` :
+    `${isSnoozed ? 'Enable' : 'Disable' } Notifications`;
 
-    const tooltipContent =
-      syncWithOS ? `${osName} is in Do Not Disturb mode` :
-      `${isSnoozed ? 'Enable' : 'Disable' } Notifications`;
-
-    return (
-      <NativeAppDockIcon
-        className="appcues-subdock-focus"
-        iconSymbolId={isSnoozed ? IconSymbol.BELL_OFF : IconSymbol.BELL}
-        onClick={onClick}
-        disabled={syncWithOS}
-        tooltip={tooltipContent}
-      />
-    );
-  }
+  return (
+    <NativeAppDockIcon
+      className="appcues-subdock-focus"
+      iconSymbolId={isSnoozed ? IconSymbol.BELL_OFF : IconSymbol.BELL}
+      onClick={onClick}
+      disabled={syncWithOS}
+      tooltip={tooltipContent}
+    />
+  );
 }

@@ -22,23 +22,19 @@ const buttonStyle: React.CSSProperties = {
   marginTop: 10,
 };
 
-export default class SettingsDeveloperTools extends React.PureComponent<Props, {}> {
-  render() {
-    const { onClickOpenProcessManager } = this.props;
-
-    return (
-      <div style={containerStyle}>
-        <div>
-          <p style={settingNameStyle}>developer tools</p>
-          <Button
-            onClick={() => onClickOpenProcessManager()}
-            style={buttonStyle}
-            btnSize={Size.XXSMALL}
-          >
-            Open Process Manager
-          </Button>
-        </div>
+export default function SettingsDeveloperTools({ onClickOpenProcessManager }: Props) {
+  return (
+    <div style={containerStyle}>
+      <div>
+        <p style={settingNameStyle}>developer tools</p>
+        <Button
+          onClick={() => onClickOpenProcessManager()}
+          style={buttonStyle}
+          btnSize={Size.XXSMALL}
+        >
+          Open Process Manager
+        </Button>
       </div>
-    );
-  }
+    </div>
+  );
 }

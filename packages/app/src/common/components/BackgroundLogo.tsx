@@ -11,8 +11,6 @@ const STYLE: React.CSSProperties = {
   zIndex: -1,
 };
 
-export default class BackgroundLogo extends React.PureComponent<{}, {}> {
-  render() {
-    return <img src={illustration} style={STYLE} alt="Station logo" />;
-  }
+export default function BackgroundLogo() {
+  return <img src={illustration} style={STYLE} alt="Station logo" />;
 }

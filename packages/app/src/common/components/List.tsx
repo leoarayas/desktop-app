@@ -19,20 +19,16 @@ type Props = {
   items: Collection<number, ListItemType>,
 };
 
-export default class List extends React.PureComponent<Props, {}> {
-  render() {
-    const { title, items, iconSize } = this.props;
+export default function List({ title, items, iconSize }: Props) {
+  return (
+    <div style={STYLE.container}>
+      {title && <div style={STYLE.title}>{title}</div>}
 
-    return (
-      <div style={STYLE.container}>
-        {title && <div style={STYLE.title}>{title}</div>}
-
-        <ul style={STYLE.itemsWrapper}>
-          { items.map((item: ListItemType) =>
-            <ListItem key={item.id} iconSize={iconSize} item={item} />
-          )}
-        </ul>
-      </div>
-    );
-  }
+      <ul style={STYLE.itemsWrapper}>
+        { items.map((item: ListItemType) =>
+          <ListItem key={item.id} iconSize={iconSize} item={item} />
+        )}
+      </ul>
+    </div>
+  );
 }

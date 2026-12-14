@@ -12,25 +12,22 @@ export interface StateToProps {
   themeGradient: string,
 }
 
-class Popover extends React.PureComponent<StateToProps & OwnProps, {}> {
-  render() {
-    const { children, className, onMouseEnter, onMouseLeave, themeGradient } = this.props;
-    const rest = { onMouseEnter, onMouseLeave };
+function Popover({ children, className, onMouseEnter, onMouseLeave, themeGradient }: React.PropsWithChildren<StateToProps & OwnProps>) {
+  const rest = { onMouseEnter, onMouseLeave };
 
-    const containerStyle: React.CSSProperties = {
-      width: 250,
-      borderRadius: 5,
-      boxShadow: '0px 0px 60px -5px rgba(0,0,0,0.75)',
-      backgroundImage: themeGradient,
-      backgroundAttachment: 'fixed',
-    };
+  const containerStyle: React.CSSProperties = {
+    width: 250,
+    borderRadius: 5,
+    boxShadow: '0px 0px 60px -5px rgba(0,0,0,0.75)',
+    backgroundImage: themeGradient,
+    backgroundAttachment: 'fixed',
+  };
 
-    return (
-      <div className={classNames('popover-container', className)} style={containerStyle} {...rest}>
-        {children}
-      </div>
-    );
-  }
+  return (
+    <div className={classNames('popover-container', className)} style={containerStyle} {...rest}>
+      {children}
+    </div>
+  );
 }
 
 export default withGradient(GradientType.withDarkOverlay)(Popover);
