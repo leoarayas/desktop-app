@@ -1,11 +1,28 @@
 import * as React from 'react';
-import injectSheet from 'react-jss';
 import AppRequestStepsButtons
   from '@src/components/AppStoreContent/AppStoreRequest/AppRequestStepsButtons/AppRequestStepsButtons';
 import AppRequestStepsInput
   from '@src/components/AppStoreContent/AppStoreRequest/AppRequestStepsInput/AppRequestStepsInput';
 
-import styles, { IClasses } from './styles';
+const styles = {
+  stepContainer: {
+    maxWidth: 300,
+    marginTop: 48,
+    position: 'absolute' as const,
+    top: 39,
+    left: 0,
+    width: '100%',
+  },
+  subTitle: {
+    fontSize: 18,
+    fontWeight: 500,
+    color: '#292929',
+    marginBottom: 30,
+  },
+  inputContainer: {
+    marginBottom: 38,
+  },
+};
 
 interface IState {
   appName: string,
@@ -13,7 +30,6 @@ interface IState {
 }
 
 interface IStateProps {
-  classes?: IClasses,
   name: string,
   animAppearDirection: boolean,
   animExitDirection: boolean,
@@ -25,7 +41,6 @@ interface IDispatchProps {
 
 export type Props = IStateProps & IDispatchProps;
 
-@injectSheet(styles)
 export default class AppName extends React.PureComponent<Props, IState> {
   private static minAppNameLength = 2;
   private static defaultState: IState = {
@@ -66,13 +81,12 @@ export default class AppName extends React.PureComponent<Props, IState> {
   }
 
   render() {
-    const { classes } = this.props;
     const { appName, error } = this.state;
 
     return (
-      <div className={classes!.stepContainer}>
-        <div className={classes!.subTitle}>What's your app name?</div>
-        <div className={classes!.inputContainer}>
+      <div style={styles.stepContainer}>
+        <div style={styles.subTitle}>What's your app name?</div>
+        <div style={styles.inputContainer}>
           <AppRequestStepsInput
             placeholder={'Add a custom app'}
             value={appName && appName}

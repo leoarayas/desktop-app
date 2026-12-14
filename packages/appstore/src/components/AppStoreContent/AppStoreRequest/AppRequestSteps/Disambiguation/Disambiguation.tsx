@@ -1,17 +1,44 @@
 import { AppStoreContext } from '@src/context';
 import { ApplicationsAvailable } from '@src/graphql/queries';
 import * as React from 'react';
-import injectSheet from 'react-jss';
 import { ContextEnvPlatform } from '@src/app';
 import AppRequestStepsButtons
   from '@src/components/AppStoreContent/AppStoreRequest/AppRequestStepsButtons/AppRequestStepsButtons';
 import AppRequestStepsChooserItem
   from '@src/components/AppStoreContent/AppStoreRequest/AppRequestStepsChooserItem/AppRequestStepsChooserItem';
 
-import styles, { IClasses } from './styles';
+const styles = {
+  stepContainer: {
+    position: 'absolute' as const,
+    top: 39,
+    left: 0,
+    width: '100%',
+  },
+  application: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  list: {
+    overflow: 'auto',
+    boxSizing: 'border-box' as const,
+  },
+  separator: {
+    marginTop: 15,
+    border: 'none',
+    height: 1,
+    width: '100%',
+    backgroundColor: '#F4F4F4',
+  },
+  itemWrapper: {
+    marginTop: 30,
+  },
+  controlsContainer: {
+    marginTop: 40,
+  },
+};
 
 interface IStateProps {
-  classes?: IClasses,
   appName: string,
   similarApplications: ApplicationsAvailable[],
   animAppearDirection: boolean,
@@ -26,10 +53,9 @@ interface IDispatchProps {
 
 export type DisambiguationProps = IStateProps & IDispatchProps;
 
-@injectSheet(styles)
 export default class Disambiguation extends React.PureComponent<DisambiguationProps, {}> {
   renderWithContext(appStoreContext: ContextEnvPlatform | undefined) {
-    const { classes, appName, onCancel, onNext, onAddApplication, similarApplications } = this.props;
+    const { appName, onCancel, onNext, onAddApplication, similarApplications } = this.props;
 
     const applicationsList = similarApplications.map(app => {
       const applicationId = appStoreContext === ContextEnvPlatform.LegacyBxApiApp ?
@@ -48,14 +74,16 @@ export default class Disambiguation extends React.PureComponent<DisambiguationPr
       );
     });
 
+    const listHeight = similarApplications.length < 3 ? similarApplications.length * 70 : 180;
+
     return (
-      <div className={classes!.stepContainer}>
+      <div style={styles.stepContainer}>
         <p>Did you mean?</p>
-        <div className={classes!.list}>{applicationsList}</div>
+        <div style={{ ...styles.list, height: listHeight }}>{applicationsList}</div>
 
-        <hr className={classes!.separator}/>
+        <hr style={styles.separator}/>
 
-        <div className={classes!.itemWrapper}>
+        <div style={styles.itemWrapper}>
           <AppRequestStepsChooserItem
             title={appName}
             btnText={'Add'}
@@ -64,7 +92,7 @@ export default class Disambiguation extends React.PureComponent<DisambiguationPr
           />
         </div>
 
-        <div className={classes!.controlsContainer}>
+        <div style={styles.controlsContainer}>
           <AppRequestStepsButtons
             isOnContinueBtn={false}
             onCancelBtnText={'Back'}

@@ -1,8 +1,7 @@
 import { Hint, STYLE } from '@getstation/theme';
 import { Visibility } from '@src/app-request/duck';
 import * as React from 'react';
-import injectSheet from 'react-jss';
-import * as classNames from 'classnames';
+import { ThemeTypes, theme } from '@getstation/theme';
 import * as uuid from 'uuid';
 import AppRequestStepsButtons
   from '@src/components/AppStoreContent/AppStoreRequest/AppRequestStepsButtons/AppRequestStepsButtons';
@@ -10,10 +9,167 @@ import AppRequestStepsInput
   from '@src/components/AppStoreContent/AppStoreRequest/AppRequestStepsInput/AppRequestStepsInput';
 import { svgIconsURLs } from '@src/shared/constants/constants';
 
-import styles, { IClasses } from './styles';
+const StripeImg = 'url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAJUlEQVQoU2N89+7dfwY0ICQkxIguxjgUFKI7GsTH5m4M3w1ChQDSWCb4Kwsr/AAAAABJRU5ErkJggg==)';
+
+const getStyles = (theme: ThemeTypes) => ({
+  stepContainer: {
+    maxWidth: 310,
+    marginTop: 21,
+    width: '100%',
+  },
+  label: {
+    display: 'block',
+    fontSize: 14,
+    fontWeight: 'bold' as const,
+    color: '#363636',
+  },
+  itemContainer: {
+    position: 'relative' as const,
+  },
+  subLabel: {
+    fontFamily: 'Asap',
+    fontSize: 12,
+    color: '#949494',
+  },
+  subLabelError: {
+    position: 'absolute' as const,
+    top: -20,
+    left: 0,
+    fontSize: 12,
+    color: theme.colors.error,
+  },
+  inputColorWrapper: {
+    display: 'flex',
+    margin: '23px 0 30px',
+  },
+  themeColorRender: {
+    display: 'inline-flex',
+    ...theme.mixins.size(35),
+    border: '1px solid rgba(146, 166, 184, .30)',
+    borderRadius: 6,
+    marginRight: 10,
+    background: StripeImg,
+  },
+  inputColorText: {
+    width: 80,
+    height: 35,
+    padding: '0 10px',
+    border: '1px solid rgba(146, 166, 184, .30)',
+    borderRadius: 6,
+    fontSize: 13,
+    outline: 'none',
+  },
+  colorWheelWrapper: {
+    display: 'inline-flex',
+    marginLeft: 12,
+  },
+  inputColor: {
+    ...theme.mixins.size(20),
+    border: '1px solid rgba(146, 166, 184, .30)',
+    borderRadius: 6,
+    verticalAlign: 'middle' as const,
+    marginTop: 6,
+    outline: 'none',
+    position: 'absolute' as const,
+    opacity: 0,
+    cursor: 'pointer',
+  },
+  uploadWrapper: {
+    display: 'flex',
+    alignItems: 'center',
+    margin: '17px 0 20px',
+  },
+  uploadButton: {
+    width: 50,
+    height: 50,
+    paddingTop: 5,
+    borderRadius: 100,
+    border: 0,
+    outline: 'none',
+    backgroundColor: '#333',
+    cursor: 'pointer',
+  },
+  uploadInfo: {
+    fontSize: 12,
+    lineHeight: '18px',
+    color: '#949494',
+    marginLeft: 35,
+  },
+  imageUploadedWrapper: {
+    position: 'relative' as const,
+    margin: '17px 0 20px',
+  },
+  imageUploadedBg: {
+    ...theme.mixins.flexbox.containerCenter,
+    width: 50,
+    height: 50,
+    borderRadius: 100,
+    overflow: 'hidden',
+  },
+  imageUploaded: {
+    ...theme.mixins.size(50),
+  },
+  imageRemoveIcon: {
+    position: 'absolute' as const,
+    left: 50,
+    top: -5,
+    cursor: 'pointer',
+  },
+  select: {
+    marginBottom: 30,
+    position: 'relative' as const,
+  },
+  selectContainer: {
+    maxWidth: 67,
+    height: 30,
+    backgroundColor: '#e7ecf0',
+    paddingLeft: 4,
+    borderRadius: 7,
+    margin: '6px 0 20px',
+    cursor: 'pointer',
+    position: 'relative' as const,
+  },
+  selectIcon: {
+    width: 30,
+    height: 30,
+    filter: 'brightness(0) saturate(0%) invert(0%) sepia(0%) hue-rotate(0) brightness(100%) contrast(100%)',
+  },
+  selectList: {
+    display: 'none',
+    flexWrap: 'wrap' as const,
+    minWidth: 330,
+    maxWidth: 330,
+    backgroundColor: '#e7ecf0',
+    padding: '5px 9px 3px 9px',
+    boxShadow: '0 2px 4px 0 rgba(0, 0, 0, 0.1)',
+    borderRadius: 7,
+    position: 'absolute' as const,
+    top: 56,
+    zIndex: 1,
+  },
+  selectListVisible: {
+    display: 'flex',
+  },
+  selectItem: {
+    display: 'flex',
+    width: 36,
+    height: 36,
+    opacity: 0.5,
+    cursor: 'pointer',
+    transition: 'opacity .2s',
+    margin: '0 3px 2px 0',
+  },
+  selectItemIcon: {
+    filter: 'brightness(0) saturate(0%) invert(0%) sepia(0%) hue-rotate(0) brightness(100%) contrast(100%)',
+    width: '100%',
+  },
+  inputContainer: {
+    marginTop: 20,
+    marginBottom: 30,
+  },
+});
 
 export interface IProps {
-  classes?: IClasses,
   appName: string,
   logoURL: string,
   themeColor: string,
@@ -25,7 +181,6 @@ export interface IProps {
   onCancel?: () => void,
   onSubmit?: () => void,
   animExitDirection?: boolean,
-  isControlsVisible?: boolean,
   handleChangeThemeColor: (themeColor: string) => void,
   handleChangeLogoURL: (logoURL: string) => void,
   handleChangeSigninUrl: (signinURL: string) => void,
@@ -36,7 +191,6 @@ interface IState {
   isSelectionShown: boolean,
 }
 
-@injectSheet(styles)
 export default class AppData extends React.PureComponent<IProps, IState> {
   static defaultState = {
     selectedIconUrl: '',
@@ -110,8 +264,9 @@ export default class AppData extends React.PureComponent<IProps, IState> {
   }
 
   render() {
+    const styles = getStyles(theme);
+
     const {
-      classes,
       appName,
       onCancel,
       visibility,
@@ -128,10 +283,10 @@ export default class AppData extends React.PureComponent<IProps, IState> {
       return (
         <div
           key={uuid.v4()}
-          className={classes!.selectItem}
+          style={styles.selectItem}
           onClick={() => this.handleChooseIcon(iconUrl)}
         >
-          <img src={iconUrl} alt={'icon'} className={classes!.selectItemIcon}/>
+          <img src={iconUrl} alt={'icon'} style={styles.selectItemIcon}/>
         </div>
       );
     });
@@ -139,23 +294,23 @@ export default class AppData extends React.PureComponent<IProps, IState> {
     const selectedIcon = selectedIconUrl || defaultIconUrl;
 
     return (
-      <div className={classes!.stepContainer}>
+      <div style={styles.stepContainer}>
         { visibility !== Visibility.Public &&
           <React.Fragment>
-            <div className={classes!.label}>App icon color</div>
-            <div className={classes!.itemContainer}>
-              {errorInputColor && <div className={classes!.subLabelError}>{errorInputColor}</div>}
-              <div className={classes!.inputColorWrapper}>
-                <div className={classes!.themeColorRender} style={{ background: themeColor || '#292929' }} />
+            <div style={styles.label}>App icon color</div>
+            <div style={styles.itemContainer}>
+              {errorInputColor && <div style={styles.subLabelError}>{errorInputColor}</div>}
+              <div style={styles.inputColorWrapper}>
+                <div style={{ ...styles.themeColorRender, background: themeColor || '#292929' }} />
                 <input
-                  className={classes!.inputColorText}
+                  style={styles.inputColorText}
                   type="text"
                   value={themeColor}
                   placeholder={'#292929'}
                   onChange={this.updateIconColorValue}
                 />
-                <div className={classes!.colorWheelWrapper}>
-                  <input className={classes!.inputColor} type="color" value={themeColor} onChange={this.updateIconColorValue} />
+                <div style={styles.colorWheelWrapper}>
+                  <input style={styles.inputColor} type="color" value={themeColor} onChange={this.updateIconColorValue} />
                   <img src="/static/color-wheel.svg" alt="color wheel"/>
                 </div>
               </div>
@@ -165,24 +320,21 @@ export default class AppData extends React.PureComponent<IProps, IState> {
 
         {visibility !== Visibility.Public &&
           <React.Fragment>
-            <div className={classes!.label}>{appName} Logo</div>
+            <div style={styles.label}>{appName} Logo</div>
 
-            <div className={classes!.itemContainer}>
-              {errorLogoURL && <div className={classes!.subLabelError}>{errorLogoURL}</div>}
-                <div className={classes!.select}>
-                  <div className={classes!.subLabel}><strong>Select an icon</strong></div>
+            <div style={styles.itemContainer}>
+              {errorLogoURL && <div style={styles.subLabelError}>{errorLogoURL}</div>}
+                <div style={styles.select}>
+                  <div style={styles.subLabel}><strong>Select an icon</strong></div>
                   <div
-                    className={classes!.selectContainer}
+                    style={styles.selectContainer}
                     ref={this.selectIconsRef}
                     onClick={this.handleOpenSelect}
                   >
-                    <img src={selectedIcon} alt="icon" className={classes!.selectIcon}/>
+                    <img src={selectedIcon} alt="icon" style={styles.selectIcon}/>
                   </div>
                   <div
-                    className={classNames(
-                      classes!.selectList,
-                      { isVisible: isSelectionShown }
-                    )}
+                    style={{ ...styles.selectList, ...(isSelectionShown && styles.selectListVisible) }}
                   >
                     {selectIconOptions}
                   </div>
@@ -193,10 +345,10 @@ export default class AppData extends React.PureComponent<IProps, IState> {
         }
 
         <Hint style={STYLE.DARK} tooltip={'Enter the URL of the page used to login into the app'}>
-          <div className={classes!.label}>{appName} login URL</div>
+          <div style={styles.label}>{appName} login URL</div>
         </Hint>
 
-        <div className={classes!.inputContainer}>
+        <div style={styles.inputContainer}>
           <AppRequestStepsInput
             placeholder={'https://website.com/login'}
             value={signinURL}

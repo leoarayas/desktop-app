@@ -1,5 +1,4 @@
 import * as React from 'react';
-import injectSheet from 'react-jss';
 import { CSSTransition } from 'react-transition-group';
 import { graphql } from 'react-apollo';
 import { flowRight as compose } from 'lodash';
@@ -20,7 +19,20 @@ import { Visibility } from '@src/app-request/duck';
 import { AppDataValidationErrors } from '@src/shared/constants/constants';
 import { UPDATE_APPLICATION_FROM_RECIPE } from '@src/graphql/schemes/updateApplicationFromRecipe';
 import { MutateUpdateApplicationFromRecipeProps } from '@src/graphql/types/mutateUpdateApplicationFromRecipe';
-import styles, { AppRequestEditClasses } from '@src/components/AppStoreContent/AppStoreRequestEdit/styles';
+
+const styles = {
+  stepperContainer: {
+    maxWidth: 330,
+    minHeight: 780,
+    margin: '0 auto',
+    position: 'relative' as const,
+    overflowX: 'hidden',
+  },
+  transitionWrapper: {},
+  componentWrapper: {
+    maxWidth: 300,
+  },
+};
 
 export interface ApplicationRecipe {
   name: string,
@@ -31,7 +43,6 @@ export interface ApplicationRecipe {
 }
 
 interface IOwnProps {
-  classes?: AppRequestEditClasses,
   exitFlow: (isShouldRefetchCustomApps: boolean) => void,
   handleRequestError: () => void,
 }
@@ -51,7 +62,6 @@ type Props = IOwnProps
   & WithSelectedCustomAppProps
   & MutateUpdateApplicationFromRecipeProps;
 
-@injectSheet(styles)
 class AppRequestEdit extends React.PureComponent<Props, IState> {
 
   constructor(props: Props) {
@@ -155,12 +165,12 @@ class AppRequestEdit extends React.PureComponent<Props, IState> {
   }
 
   render() {
-    const { classes, exitFlow } = this.props;
+    const { exitFlow } = this.props;
     const { name, logoURL, themeColor, signinURL, appNameError, errorInputColor, errorLogoURL, errorSigninURL } = this.state;
 
     return (
       <React.Fragment>
-        <div className={classes!.stepperContainer}>
+        <div style={styles.stepperContainer}>
         <AppStorePageCategoryTitle title={'Edit my custom app'}/>
           <CSSTransition
             key={'AppRequestEdit'}
@@ -169,13 +179,13 @@ class AppRequestEdit extends React.PureComponent<Props, IState> {
             timeout={500}
             classNames="fade"
           >
-            <div className={classes!.transitionWrapper}>
+            <div style={styles.transitionWrapper}>
               <AppName
                 name={name}
                 nameError={appNameError}
                 handleChangeName={this.handleChangeName}
               />
-              <div className={classes!.componentWrapper}>
+              <div style={styles.componentWrapper}>
                 <AppData
                   appName={name}
                   logoURL={logoURL}
@@ -191,7 +201,7 @@ class AppRequestEdit extends React.PureComponent<Props, IState> {
                 />
               </div>
               <AppDelete />
-              <div className={classes!.componentWrapper}>
+              <div style={styles.componentWrapper}>
                 <AppRequestStepsButtons
                   onCancelBtnText={'Cancel'}
                   onCancel={() => exitFlow(false)}
